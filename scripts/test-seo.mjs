@@ -11,6 +11,9 @@ const search = read('sectors/sntf-search.html');
 const station = read('sectors/sntf-station.html');
 const map = read('sectors/sntf-map.html');
 const schedule = read('assets/js/schedule-page.js');
+const tripPage = read('assets/js/sntf-trains/trip-page.js');
+const tripDirectory = read('sectors/sntf-trips.html');
+const activeTrips = JSON.parse(read('assets/data/sntf/trips.json')).trips.filter(trip => ['source_transcribed', 'verified'].includes(trip.data_status));
 
 function hasDescription(html) {
   const match = html.match(/<meta name="description"[^>]*content="([^"]+)"/);
@@ -37,6 +40,8 @@ assert.match(timetable, /sntf-route-links/);
 assert.match(timetable, /sntf-schedule\.html\?schedule=/);
 assert.match(schedule, /els\.canonical\.href=pageUrl/);
 assert.match(schedule, /مواقيت قطار /);
+assert.match(tripPage, /const pageTitle=`مواقيت قطار/);
+assert.match(tripDirectory, /مواقيت قطارات SNTF حسب المسار/);
 assert.match(home, /<link rel="canonical" href="https:\/\/imadtbn\.github\.io\/trains-dz\/">/);
 
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
@@ -44,6 +49,15 @@ assert.equal(new Set(urls).size, urls.length, 'Sitemap URLs must be unique');
 assert(urls.includes(base), 'Homepage root URL must be canonical in sitemap');
 assert.equal(urls.filter(url => url.includes('sntf-schedule.html?schedule=')).length, gallery.images.length,
   'Every published schedule page must be in the sitemap');
+assert(urls.includes(base + 'sectors/sntf-trips.html'), 'Trip directory must be indexed');
+assert.equal(urls.filter(url => url.includes('sntf-trip.html?trip=')).length, activeTrips.length,
+  'Every published trip detail page must be in the sitemap');
+for (const trip of activeTrips) {
+  const url = base + 'sectors/sntf-trip.html?trip=' + encodeURIComponent(trip.trip_id);
+  assert(urls.includes(url), 'Missing trip URL from sitemap: ' + trip.trip_id);
+  assert(tripDirectory.includes('sntf-trip.html?trip=' + encodeURIComponent(trip.trip_id)),
+    'Missing crawlable internal link for trip: ' + trip.trip_id);
+}
 for (const image of gallery.images) {
   const url = base + 'sectors/sntf-schedule.html?schedule=' + encodeURIComponent(image.id);
   assert(urls.includes(url), 'Missing timetable URL from sitemap: ' + image.id);
