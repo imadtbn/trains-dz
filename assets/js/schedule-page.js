@@ -16,12 +16,12 @@ const clamp=n=>Math.min(3,Math.max(.65,n));
 function setZoom(value,anchor=true){scale=clamp(value);els.image.style.width=(scale*100)+'%';els.level.value=Math.round(scale*100)+'%';if(anchor){els.canvas.scrollTo({left:Math.max(0,(els.canvas.scrollWidth-els.canvas.clientWidth)/2),behavior:'smooth'})}}
 function setMeta(item){
  const category=categoryLabels[item.category]||'جدول مصور';
- const pageTitle='جدول قطارات '+item.alt+' | قطارات الجزائر';
- const description='عرض جدول قطارات '+item.alt+' المصور بوضوح مع أدوات التكبير وملء الشاشة داخل منصة قطارات الجزائر.';
+ const pageTitle='مواقيت قطار '+item.alt+' | SNTF الجزائر';
+ const description='مواقيت قطار '+item.alt+' وفق جدول SNTF المصوّر. تعرّف على مسار الرحلة والجداول المنشورة وأيام التشغيل، مع أدوات تكبير صورة الجدول.';
  const pageUrl='https://imadtbn.github.io/trains-dz/sectors/sntf-schedule.html?schedule='+encodeURIComponent(item.id);
  const imageUrl=new URL(item.path,root).href;
  document.title=pageTitle; els.title.textContent='جدول '+item.alt; els.category.textContent=category; els.crumb.textContent=item.alt; els.metaRoute.textContent=item.alt; els.metaCategory.textContent=category; els.metaSource.textContent=item.issuing_authority||'SNTF';els.art.textContent=item.alt;
- els.summary.textContent='راجع الجدول المصور لمسار '+item.alt+' بوضوح، مع إمكانية التكبير والعرض بملء الشاشة.';
+ els.summary.textContent='راجع مواقيت قطار '+item.alt+' في جدول SNTF المصوّر، وتحقق من أيام التشغيل والملاحظات المنشورة قبل السفر. يمكنك تكبير الجدول وفتحه بملء الشاشة.';
  els.note.textContent=item.notes||'المواقيت المعروضة مأخوذة من الجدول المصور المدرج في المنصة. راجع أيام التشغيل وأي تحديثات استثنائية قبل السفر.';
  els.canonical.href=pageUrl;els.ogTitle.content=pageTitle;els.ogDesc.content=description;els.ogUrl.content=pageUrl;els.ogImage.content=imageUrl;
  const metaDescription=document.querySelector('meta[name=description]');if(metaDescription)metaDescription.content=description;
