@@ -29,7 +29,7 @@ function title(html) {
 assert.match(title(home), /مواقيت القطار.*SNTF/i);
 assert.match(title(timetable), /مواقيت القطار.*SNTF/i);
 assert.match(hasDescription(home), /SNTF/);
-assert.match(hasDescription(timetable), /العفرون|زرالدة/);
+assert.match(hasDescription(timetable), /211 رحلة/);
 assert.match(hasDescription(search), /الرحلات المباشرة/);
 assert.match(hasDescription(station), /المغادرات والوصول/);
 assert.match(hasDescription(map), /السكك الحديدية/);
