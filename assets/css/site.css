@@ -2630,3 +2630,191 @@ canvas {
     min-height: 320px;
   }
 }
+
+
+/* Homepage SEO introduction: branded editorial panel, matching the rail identity. */
+.home-content > .home-section.seo-intro {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-block: 22px 26px;
+  padding: clamp(18px, 2.4vw, 28px);
+  border: 1px solid #d7e5e8;
+  border-inline-start: 4px solid #0b7d78;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 100% 0%, rgb(219 239 231 / 72%), transparent 34%),
+    linear-gradient(145deg, #fff 0%, #f7faf8 100%);
+  box-shadow: 0 9px 28px rgb(16 46 53 / 7%);
+}
+.home-content > .home-section.seo-intro::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: -34px;
+  inset-block-end: -48px;
+  width: 170px;
+  height: 110px;
+  border: 1px solid rgb(11 125 120 / 10%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 12px rgb(11 125 120 / 3%), 0 0 0 25px rgb(11 125 120 / 2%);
+  pointer-events: none;
+}
+.seo-intro .section-title {
+  align-items: center;
+  padding-block-end: 15px;
+  margin-block-end: 14px;
+  border-bottom: 1px solid #e1eae6;
+}
+.seo-intro .section-title > div {
+  min-width: 0;
+}
+.seo-intro .section-title .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-block-end: 5px;
+  color: #08766e;
+  font-size: 12px;
+  letter-spacing: .02em;
+}
+.seo-intro .section-title .eyebrow::before {
+  content: "";
+  width: 19px;
+  height: 3px;
+  border-radius: 5px;
+  background: #d5ad50;
+}
+.seo-intro .section-title h2 {
+  color: #123b43;
+  font-size: clamp(19px, 2.2vw, 25px);
+  line-height: 1.5;
+  font-weight: 850;
+  text-wrap: balance;
+}
+.seo-intro .section-index {
+  flex: 0 0 auto;
+  padding: 6px 11px;
+  border: 1px solid #d9e8df;
+  border-radius: 999px;
+  background: #edf5ef;
+  color: #315e51;
+  font-size: 11px;
+  font-weight: 800;
+}
+.seo-intro > p {
+  max-width: 1000px;
+  margin: 0 0 10px;
+  color: #405d61;
+  font-size: 14px;
+  line-height: 2;
+}
+.seo-intro > p:last-of-type {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px 8px;
+  margin-block: 12px 16px;
+  color: #54716d;
+  font-size: 12px;
+}
+.seo-intro > p:last-of-type span[lang="fr"] {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 10px;
+  border: 1px solid #dce9e3;
+  border-radius: 8px;
+  background: #f0f6f1;
+  color: #315d55;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+.seo-intro > nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-block-start: 15px;
+}
+.seo-intro > nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  min-height: 43px;
+  padding: 9px 31px 9px 11px;
+  border: 1px solid #dce8e3;
+  border-radius: 10px;
+  background: rgb(255 255 255 / 88%);
+  color: #24564f;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.55;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: border-color .18s ease, background-color .18s ease, transform .18s ease, box-shadow .18s ease;
+}
+.seo-intro > nav a::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: auto;
+  inset-inline-end: 12px;
+  width: 8px;
+  height: 8px;
+  border: 2px solid #b28d3f;
+  border-radius: 2px;
+  transform: rotate(45deg);
+}
+.seo-intro > nav a:hover,
+.seo-intro > nav a:focus-visible {
+  border-color: #8dbbb0;
+  background: #f0f7f2;
+  color: #075e57;
+  box-shadow: 0 5px 14px rgb(16 70 60 / 8%);
+  transform: translateY(-1px);
+}
+.seo-intro > nav a:focus-visible {
+  outline: 2px solid #c79d43;
+  outline-offset: 2px;
+}
+@media (max-width: 900px) {
+  .seo-intro > nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .home-content > .home-section.seo-intro {
+    margin-block: 16px 20px;
+    padding: 16px 14px;
+    border-radius: 14px;
+  }
+  .seo-intro .section-title {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .seo-intro .section-title h2 {
+    font-size: 19px;
+  }
+  .seo-intro .section-index {
+    margin-block-start: 3px;
+    padding: 5px 8px;
+    font-size: 10px;
+    white-space: normal;
+    text-align: center;
+  }
+  .seo-intro > p {
+    font-size: 13px;
+    line-height: 1.9;
+  }
+  .seo-intro > nav {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .seo-intro > nav a {
+    min-height: 42px;
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seo-intro > nav a { transition: none; }
+  .seo-intro > nav a:hover { transform: none; }
+}
