@@ -167,3 +167,11 @@ body.map-expanded{overflow:hidden}
 .sntf-route-links h3{margin:0 0 .65rem;font-size:1rem}
 .sntf-route-links ul{display:grid;gap:.5rem;margin:0;padding-inline-start:1.15rem}
 .sntf-route-links a{line-height:1.7;text-decoration:underline;text-underline-offset:.2em}
+
+/* Crawlable directory of published SNTF trips */
+.trip-directory{display:grid;gap:1rem;margin-block:1.5rem}
+.trip-route-group{min-width:0;padding:1rem;border:1px solid var(--line,#d8e2e4);border-radius:1rem;background:var(--surface,#fff)}
+.trip-route-group h2{margin:0 0 .75rem;font-size:1.1rem}
+.trip-route-group ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:.55rem 1.25rem;margin:0;padding-inline-start:1.2rem}
+.trip-route-group li{min-width:0;line-height:1.7}
+.trip-route-group a{text-decoration:underline;text-underline-offset:.2em}
