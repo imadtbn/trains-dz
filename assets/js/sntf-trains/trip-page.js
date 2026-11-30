@@ -66,8 +66,6 @@ function updateIndexing(){
  $('trip-og-url').content=url;
  $('trip-schema').textContent=JSON.stringify(schema);
  document.title=pageTitle;
- $('trip-canonical').href=url;
- $('trip-og-url').content=url;
  document.querySelector('meta[name="description"]').content=description;
  document.querySelector('meta[property="og:title"]').content=pageTitle;
  document.querySelector('meta[property="og:description"]').content=description;
