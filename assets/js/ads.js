@@ -1,6 +1,7 @@
 // One initialization per manual unit, including repeat execution and tab changes.
 (()=>{
- const units=[...document.querySelectorAll('.ad-container ins.adsbygoogle')];
+ const units=[...document.querySelectorAll('.ad-container ins.adsbygoogle')]
+  .filter(unit=>!unit.closest('.site-head')); // Never request a manual unit from the site header.
  if(!units.length)return;
  let observer;
  function request(unit){
