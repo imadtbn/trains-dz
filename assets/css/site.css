@@ -2818,3 +2818,20 @@ canvas {
   .seo-intro > nav a { transition: none; }
   .seo-intro > nav a:hover { transform: none; }
 }
+
+
+/* Keep every AdSense format out of the global navigation/header. */
+.site-head.google-anno-skip .ad-container,
+.site-head.google-anno-skip ins.adsbygoogle,
+.site-head.google-anno-skip .google-auto-placed,
+.site-head.google-anno-skip iframe[id^="google_ads"],
+.site-head.google-anno-skip [id^="aswift_"] {
+  display: none !important;
+  visibility: hidden !important;
+  max-height: 0 !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
