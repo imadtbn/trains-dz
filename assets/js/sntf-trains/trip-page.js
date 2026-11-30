@@ -30,7 +30,8 @@ const scheduledDateTime=value=>{
 function updateIndexing(){
  const first=trip.stop_times[0],last=trip.stop_times.at(-1),url=canonicalTrip();
  const name=`قطار ${station(first.station_id)} إلى ${station(last.station_id)}${trip.train_number?' رقم '+trip.train_number:''}`;
- const description=`مواقيت ومحطات ${name}، ${daysLabel()}، وفق صورة جدول SNTF. الأوقات مجدولة وليست تتبعًا مباشرًا.`;
+ const pageTitle=`مواقيت قطار ${station(first.station_id)} إلى ${station(last.station_id)}${trip.train_number?' رقم '+trip.train_number:''} | SNTF الجزائر`;
+ const description=`مواقيت قطار ${station(first.station_id)} إلى ${station(last.station_id)}${trip.train_number?' رقم '+trip.train_number:''}: محطات التوقف وأوقات المغادرة والوصول وأيام التشغيل وفق جدول SNTF المنشور. الأوقات مجدولة وليست تتبعًا مباشرًا.`;
  const trainStation=id=>{
   const data=stations.find(s=>s.id===id),result={'@type':'TrainStation',name:station(id),'@id':'https://imadtbn.github.io/trains-dz/sectors/sntf-station.html?station='+encodeURIComponent(id)};
   if(data?.name_fr)result.alternateName=data.name_fr;
@@ -64,8 +65,11 @@ function updateIndexing(){
  $('trip-canonical').href=url;
  $('trip-og-url').content=url;
  $('trip-schema').textContent=JSON.stringify(schema);
+ document.title=pageTitle;
+ $('trip-canonical').href=url;
+ $('trip-og-url').content=url;
  document.querySelector('meta[name="description"]').content=description;
- document.querySelector('meta[property="og:title"]').content=name;
+ document.querySelector('meta[property="og:title"]').content=pageTitle;
  document.querySelector('meta[property="og:description"]').content=description;
 }
 const clock=value=>{
@@ -146,7 +150,7 @@ function render(){
   try{if(navigator.share)await navigator.share({title:document.title,url});else {await navigator.clipboard.writeText(url);$('share-status').textContent='نُسخ رابط الرحلة.'}}
   catch(error){if(error.name!=='AbortError')$('share-status').textContent='تعذرت المشاركة؛ انسخ الرابط من شريط العنوان.'}
  });
- document.title=`${station(first.station_id)} ← ${station(last.station_id)} | DZ Rail`;
+ document.title=`مواقيت قطار ${station(first.station_id)} إلى ${station(last.station_id)} | SNTF الجزائر`;
  updateIndexing();
 }
 $('close-photo').addEventListener('click',()=>$('photo-dialog').close());
