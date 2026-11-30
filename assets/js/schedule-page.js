@@ -16,17 +16,18 @@ const clamp=n=>Math.min(3,Math.max(.65,n));
 function setZoom(value,anchor=true){scale=clamp(value);els.image.style.width=(scale*100)+'%';els.level.value=Math.round(scale*100)+'%';if(anchor){els.canvas.scrollTo({left:Math.max(0,(els.canvas.scrollWidth-els.canvas.clientWidth)/2),behavior:'smooth'})}}
 function setMeta(item){
  const category=categoryLabels[item.category]||'جدول مصور';
- const pageTitle='جدول قطارات '+item.alt+' | قطارات الجزائر';
- const description='عرض جدول قطارات '+item.alt+' المصور بوضوح مع أدوات التكبير وملء الشاشة داخل منصة قطارات الجزائر.';
+ const routeName=item.alt.replace(/^(?:نسخة\s+)?/,'').replace(/^جدول\s+/,'').replace(/^(?:مواقيت\s+)?(?:القطار|قطارات)\s+/,'').replace(/^إعلان عودة قطار\s+/,'').trim();
+ const pageTitle='مواقيت قطار '+routeName+' | SNTF الجزائر';
+ const description='مواقيت قطار '+routeName+' وفق جدول SNTF المصوّر. تعرّف على المسار والجدول المنشور وأيام التشغيل، مع أدوات تكبير صورة الجدول.';
  const pageUrl='https://imadtbn.github.io/trains-dz/sectors/sntf-schedule.html?schedule='+encodeURIComponent(item.id);
  const imageUrl=new URL(item.path,root).href;
- document.title=pageTitle; els.title.textContent='جدول '+item.alt; els.category.textContent=category; els.crumb.textContent=item.alt; els.metaRoute.textContent=item.alt; els.metaCategory.textContent=category; els.metaSource.textContent=item.issuing_authority||'SNTF';els.art.textContent=item.alt;
- els.summary.textContent='راجع الجدول المصور لمسار '+item.alt+' بوضوح، مع إمكانية التكبير والعرض بملء الشاشة.';
+ document.title=pageTitle; els.title.textContent='مواقيت قطار '+routeName; els.category.textContent=category; els.crumb.textContent=item.alt; els.metaRoute.textContent=item.alt; els.metaCategory.textContent=category; els.metaSource.textContent=item.issuing_authority||'SNTF';els.art.textContent=item.alt;
+ els.summary.textContent='راجع مواقيت قطار '+routeName+' في جدول SNTF المصوّر، وتحقق من أيام التشغيل والملاحظات المنشورة قبل السفر. يمكنك تكبير الجدول وفتحه بملء الشاشة.';
  els.note.textContent=item.notes||'المواقيت المعروضة مأخوذة من الجدول المصور المدرج في المنصة. راجع أيام التشغيل وأي تحديثات استثنائية قبل السفر.';
  els.canonical.href=pageUrl;els.ogTitle.content=pageTitle;els.ogDesc.content=description;els.ogUrl.content=pageUrl;els.ogImage.content=imageUrl;
  const metaDescription=document.querySelector('meta[name=description]');if(metaDescription)metaDescription.content=description;
  const shareUrl=document.querySelector('#share-url');if(shareUrl)shareUrl.value=pageUrl;
- els.image.src=imageUrl;els.image.alt='جدول قطارات '+item.alt;els.original.href=imageUrl;els.fullImage.src=imageUrl;els.fullImage.alt=els.image.alt;els.fullTitle.textContent='جدول '+item.alt;
+ els.image.src=imageUrl;els.image.alt='جدول قطارات '+item.alt;els.original.href=imageUrl;els.fullImage.src=imageUrl;els.fullImage.alt=els.image.alt;els.fullTitle.textContent='مواقيت قطار '+routeName;
  if(item.route_ids?.[0])els.explore.href='sntf-map.html?'+new URLSearchParams({route:item.route_ids[0]});else els.explore.href='sntf-map.html?'+new URLSearchParams({category:item.category});
  els.schema.textContent=JSON.stringify({'@context':'https://schema.org','@graph':[
   {'@type':'BreadcrumbList','itemListElement':[{'@type':'ListItem','position':1,'name':'الرئيسية','item':'https://imadtbn.github.io/trains-dz/'},{'@type':'ListItem','position':2,'name':'الجداول والخدمات','item':'https://imadtbn.github.io/trains-dz/sectors/sntf.html'},{'@type':'ListItem','position':3,'name':item.alt,'item':pageUrl}]},
