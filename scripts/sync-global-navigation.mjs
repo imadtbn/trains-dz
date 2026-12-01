@@ -29,7 +29,7 @@ function ensureNav(html, prefix) {
     } else {
       nav = nav.replace(/<\/nav>$/i, `<a href="${sitemapHref}">${icon.sitemap}<span>خريطة الموقع</span></a></nav>`);
     }
-    return html.replace(navMatch[0], nav);
+    let output = html.replace(navMatch[0], nav);\n    const headerStart = output.search(/<header\\b[^>]*class=[\"'][^\"']*site-head/i);\n    const headerEnd = headerStart >= 0 ? output.indexOf('</header>', headerStart) : -1;\n    const header = headerEnd >= 0 ? output.slice(headerStart, headerEnd) : '';\n    if (header && !/class=[\"'][^\"']*menu-toggle/i.test(header)) {\n      output = output.replace(nav, '<button class=\"menu-toggle\" type=\"button\" aria-label=\"فتح القائمة\" aria-expanded=\"false\" aria-controls=\"site-nav\">☰</button>' + nav);\n    }\n    return output;
   }
 
   const headerMatch = html.match(/<header\b[^>]*class=["'][^"']*site-head[^"']*["'][^>]*>[\s\S]*?<\/header>/i);
