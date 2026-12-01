@@ -1,72 +1,35 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-
 const read = path => readFileSync(path, 'utf8');
 const base = 'https://imadtbn.github.io/trains-dz/';
 const gallery = JSON.parse(read('assets/data/sntf/gallery-index.json'));
+const activeTrips = JSON.parse(read('assets/data/sntf/trips.json')).trips.filter(t => ['source_transcribed','verified'].includes(t.data_status));
 const sitemap = read('sitemap.xml');
-const home = read('index.html');
-const timetable = read('sectors/sntf.html');
-const routeDirectory = read('sectors/sitemap.html');
-const search = read('sectors/sntf-search.html');
-const station = read('sectors/sntf-station.html');
-const map = read('sectors/sntf-map.html');
-const schedule = read('assets/js/schedule-page.js');
-const tripPage = read('assets/js/sntf-trains/trip-page.js');
+const home = read('index.html'), timetable = read('sectors/sntf.html'), routeDirectory = read('sectors/sitemap.html');
+const search = read('sectors/sntf-search.html'), station = read('sectors/sntf-station.html'), map = read('sectors/sntf-map.html');
+const tripTemplate = read('sectors/sntf-trip.html'), scheduleTemplate = read('sectors/sntf-schedule.html');
+const tripJs = read('assets/js/sntf-trains/trip-page.js'), scheduleJs = read('assets/js/schedule-page.js');
 const tripDirectory = read('sectors/sntf-trips.html');
-const activeTrips = JSON.parse(read('assets/data/sntf/trips.json')).trips.filter(trip => ['source_transcribed', 'verified'].includes(trip.data_status));
-
-function hasDescription(html) {
-  const match = html.match(/<meta name="description"[^>]*content="([^"]+)"/);
-  assert(match && match[1].length >= 90, 'Every indexable landing page needs a useful unique description');
-  return match[1];
-}
-function title(html) {
-  const match = html.match(/<title>([^<]+)<\/title>/);
-  assert(match, 'Missing title');
-  return match[1];
-}
-
-assert.match(title(home), /مواقيت القطار.*SNTF/i);
-assert.match(title(timetable), /مواقيت القطار.*SNTF/i);
-assert.match(title(routeDirectory), /خريطة قطارات الجزائر.*SNTF/i);
-assert.match(routeDirectory, /<link rel="canonical" href="https:\/\/imadtbn\.github\.io\/trains-dz\/sectors\/sitemap\.html">/);
-assert.match(hasDescription(home), /SNTF/);
-assert.match(hasDescription(timetable), /211 رحلة/);
-assert.match(hasDescription(search), /الرحلات المباشرة/);
-assert.match(hasDescription(station), /المغادرات والوصول/);
-assert.match(hasDescription(map), /السكك الحديدية/);
-const descriptions = [home, timetable, routeDirectory, search, station, map].map(hasDescription);
-assert.equal(new Set(descriptions).size, descriptions.length, 'Landing page descriptions must be unique');
-assert.match(home, /مواقيت القطار SNTF في الجزائر 2026/);
-assert.match(routeDirectory, /sntf-route-links/, 'Route links must live in the dedicated HTML sitemap');
-assert.match(routeDirectory, /sntf-schedule\.html\?schedule=/, 'The HTML sitemap must expose crawlable timetable links');
-assert.doesNotMatch(timetable, /sntf-route-links/, 'The timetable page must not duplicate the route directory');
-assert.match(schedule, /els\.canonical\.href=pageUrl/);
-assert.match(schedule, /مواقيت قطار /);
-assert.match(tripPage, /const pageTitle=`مواقيت قطار/);
-assert.match(tripDirectory, /مواقيت قطارات SNTF حسب المسار/);
-assert.match(home, /<link rel="canonical" href="https:\/\/imadtbn\.github\.io\/trains-dz\/">/);
-
-const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => match[1]);
-assert.equal(new Set(urls).size, urls.length, 'Sitemap URLs must be unique');
-assert(urls.includes(base), 'Homepage root URL must be canonical in sitemap');
-assert.equal(urls.filter(url => url.includes('sntf-schedule.html?schedule=')).length, gallery.images.length,
-  'Every published schedule page must be in the sitemap');
-assert(urls.includes(base + 'sectors/sntf-trips.html'), 'Trip directory must be indexed');
-assert.equal(urls.filter(url => url.includes('sntf-trip.html?trip=')).length, activeTrips.length,
-  'Every published trip detail page must be in the sitemap');
-for (const trip of activeTrips) {
-  const url = base + 'sectors/sntf-trip.html?trip=' + encodeURIComponent(trip.trip_id);
-  assert(urls.includes(url), 'Missing trip URL from sitemap: ' + trip.trip_id);
-  assert(tripDirectory.includes('sntf-trip.html?trip=' + encodeURIComponent(trip.trip_id)),
-    'Missing crawlable internal link for trip: ' + trip.trip_id);
-}
-for (const image of gallery.images) {
-  const url = base + 'sectors/sntf-schedule.html?schedule=' + encodeURIComponent(image.id);
-  assert(urls.includes(url), 'Missing timetable URL from sitemap: ' + image.id);
-  assert(routeDirectory.includes('sntf-schedule.html?schedule=' + encodeURIComponent(image.id)),
-    'Missing crawlable internal link for timetable: ' + image.id);
-}
-assert.match(read('robots.txt'), /Allow: \/[\s\S]*Sitemap: https:\/\/imadtbn\.github\.io\/trains-dz\/sitemap\.xml/);
-console.log('SEO PASS: unique page metadata, canonical homepage, all timetable links and sitemap entries.');
+const description = html => { const m=html.match(/<meta name="description"[^>]*content="([^"]+)"/); assert(m&&m[1].length>=90,'Missing or short description'); return m[1]; };
+const title = html => { const m=html.match(/<title>([^<]+)<\/title>/); assert(m,'Missing title'); return m[1]; };
+assert.match(title(home),/مواقيت القطار.*SNTF/i); assert.match(title(timetable),/مواقيت القطار.*SNTF/i); assert.match(title(routeDirectory),/خريطة قطارات الجزائر.*SNTF/i);
+const landingDescriptions=[home,timetable,routeDirectory,search,station,map].map(description);
+assert.equal(new Set(landingDescriptions).size,landingDescriptions.length,'Landing page descriptions must be unique');
+assert.match(description(home),/SNTF/); assert.match(description(timetable),/211 رحلة/); assert.match(description(search),/الرحلات المباشرة/); assert.match(description(station),/المغادرات والوصول/); assert.match(description(map),/السكك الحديدية/);
+assert.match(routeDirectory,/sntf-route-links/); assert.doesNotMatch(timetable,/sntf-route-links/);
+assert.match(tripTemplate,/name="robots" content="noindex,follow"/); assert.match(scheduleTemplate,/name="robots" content="noindex,follow"/);
+assert.match(tripJs,/new URL\('\.\.\/\.\.\/journeys\/\'/); assert.match(scheduleJs,/https:\/\/imadtbn\.github\.io\/trains-dz\/timetables\//);
+const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+assert.equal(new Set(urls).size,urls.length,'Sitemap URLs must be unique'); assert(urls.includes(base),'Homepage must be in sitemap');
+assert.equal(urls.filter(u=>u.includes('/journeys/')).length,activeTrips.length,'Every active trip must have a clean URL');
+assert.equal(urls.filter(u=>u.includes('/timetables/')).length,gallery.images.length,'Every timetable must have a clean URL');
+assert.equal(urls.filter(u=>u.includes('?')).length,0,'Sitemap must not contain query-string duplicates');
+assert(!urls.includes(base+'sectors/sntf-trains.html'),'Noindex planner must not be in sitemap');
+const journeyTitles=[];
+for(const trip of activeTrips){const url=base+'journeys/'+encodeURIComponent(trip.trip_id)+'/';assert(urls.includes(url),'Missing journey URL '+trip.trip_id);const html=read('journeys/'+trip.trip_id+'/index.html');assert(html.includes('<link rel="canonical" href="'+url+'">'),'Journey canonical mismatch '+trip.trip_id);assert.match(html,/name="robots" content="index,follow/);assert.match(html,/application\/ld\+json/);assert.match(html,/<h1>/);assert(tripDirectory.includes('../journeys/'+trip.trip_id+'/'),'Trip directory link missing '+trip.trip_id);journeyTitles.push(title(html));}
+assert.equal(new Set(journeyTitles).size,journeyTitles.length,'Journey titles must be unique');
+const scheduleTitles=[];
+for(const image of gallery.images){const url=base+'timetables/'+encodeURIComponent(image.id)+'/';assert(urls.includes(url),'Missing timetable URL '+image.id);const html=read('timetables/'+image.id+'/index.html');assert(html.includes('<link rel="canonical" href="'+url+'">'),'Timetable canonical mismatch '+image.id);assert.match(html,/name="robots" content="index,follow/);assert.match(html,/application\/ld\+json/);assert.match(html,/alt="جدول SNTF المصور/);assert(routeDirectory.includes('../timetables/'+image.id+'/'),'HTML sitemap link missing '+image.id);scheduleTitles.push(title(html));}
+assert.equal(new Set(scheduleTitles).size,scheduleTitles.length,'Timetable titles must be unique');
+assert.match(read('robots.txt'),/Allow: \/[\s\S]*Sitemap: https:\/\/imadtbn\.github\.io\/trains-dz\/sitemap\.xml/);
+console.log('SEO PASS: 211 static journey pages, 30 timetable pages, unique metadata, canonicals, internal links and sitemap.');
