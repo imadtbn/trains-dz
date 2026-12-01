@@ -1,4 +1,4 @@
-name: SEO validation
+name: SEO and global navigation validation
 
 on:
   pull_request:
