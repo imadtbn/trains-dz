@@ -19,5 +19,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Verify and apply global navigation synchronization in the test workspace
+        run: node scripts/sync-global-navigation.mjs
       - name: Run project and SEO tests
         run: npm test
