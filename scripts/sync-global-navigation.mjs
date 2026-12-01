@@ -4,7 +4,7 @@ import path from 'node:path';
 const ROOT = process.cwd();
 const WEATHER_URL = 'https://imadtbn.github.io/weather-today/?city=gps-location';
 const VERSION = '20261201-global-nav-weather';
-const icon = {
+const icons = {
   sitemap: '<svg class="site-link-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6v5H4zM14 5h6v5h-6zM9 15h6v5H9z"/><path d="M7 10v2.5h10V10M12 12.5V15"/></svg>',
   weather: '<svg class="site-link-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7 8.5 4.8 4.8 0 0 0 7 18Z"/><path d="M8 3v2M16 3v2M3 9h2M19 9h2"/></svg>'
 };
@@ -17,19 +17,28 @@ function relativePrefix(file) {
 function ensureNav(html, prefix) {
   const navMatch = html.match(/<nav\b[^>]*\bid=["']site-nav["'][^>]*>[\s\S]*?<\/nav>/i);
   const sitemapHref = prefix + 'sectors/sitemap.html';
+  const menu = '<button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="site-nav">☰</button>';
   if (navMatch) {
     let nav = navMatch[0];
     const existing = nav.match(/<a\b[^>]*href=["'][^"']*sitemap\.html[^"']*["'][^>]*>[\s\S]*?<\/a>/i);
     if (existing) {
       let link = existing[0];
       if (!/site-link-icon/.test(link)) {
-        link = link.replace(/>([\s\S]*?)<\/a>$/i, `>${icon.sitemap}<span>$1</span></a>`);
+        const label = link.replace(/<[^>]+>/g, '').trim() || 'خريطة الموقع';
+        link = link.replace(/>[\s\S]*?<\/a>$/i, '>' + icons.sitemap + '<span>' + label + '</span></a>');
       }
       nav = nav.replace(existing[0], link);
     } else {
-      nav = nav.replace(/<\/nav>$/i, `<a href="${sitemapHref}">${icon.sitemap}<span>خريطة الموقع</span></a></nav>`);
+      nav = nav.replace(/<\/nav>$/i, '<a href="' + sitemapHref + '">' + icons.sitemap + '<span>خريطة الموقع</span></a></nav>');
     }
-    let output = html.replace(navMatch[0], nav);\n    const headerStart = output.search(/<header\\b[^>]*class=[\"'][^\"']*site-head/i);\n    const headerEnd = headerStart >= 0 ? output.indexOf('</header>', headerStart) : -1;\n    const header = headerEnd >= 0 ? output.slice(headerStart, headerEnd) : '';\n    if (header && !/class=[\"'][^\"']*menu-toggle/i.test(header)) {\n      output = output.replace(nav, '<button class=\"menu-toggle\" type=\"button\" aria-label=\"فتح القائمة\" aria-expanded=\"false\" aria-controls=\"site-nav\">☰</button>' + nav);\n    }\n    return output;
+    let output = html.replace(navMatch[0], nav);
+    const headerStart = output.search(/<header\b[^>]*class=["'][^"']*site-head/i);
+    const headerEnd = headerStart >= 0 ? output.indexOf('</header>', headerStart) : -1;
+    const header = headerEnd >= 0 ? output.slice(headerStart, headerEnd) : '';
+    if (header && !/class=["'][^"']*menu-toggle/i.test(header)) {
+      output = output.replace(nav, menu + nav);
+    }
+    return output;
   }
 
   const headerMatch = html.match(/<header\b[^>]*class=["'][^"']*site-head[^"']*["'][^>]*>[\s\S]*?<\/header>/i);
@@ -44,9 +53,14 @@ function ensureNav(html, prefix) {
     ['تواصل معنا', prefix + 'contact.html'],
     ['المفضلة', prefix + 'favorites.html']
   ];
-  const nav = `<nav id="site-nav" aria-label="التنقل الرئيسي">${links.map(([label, href]) => `<a href="${href}">${label === 'خريطة الموقع' ? icon.sitemap : ''}<span>${label}</span></a>`).join('')}</nav>`;
-  const menu = '<button class="menu-toggle" type="button" aria-label="فتح القائمة" aria-expanded="false" aria-controls="site-nav">☰</button>';
-  const header = headerMatch[0].replace(/<\/header>$/i, `${menu}${nav}</header>`);
+  const nav = '<nav id="site-nav" aria-label="التنقل الرئيسي">' +
+    links.map(([label, href]) => '<a href="' + href + '">' +
+      (label === 'خريطة الموقع' ? icons.sitemap : '') + '<span>' + label + '</span></a>').join('') +
+    '</nav>';
+  let header = headerMatch[0];
+  const lastDivClose = header.lastIndexOf('</div>');
+  if (lastDivClose >= 0) header = header.slice(0, lastDivClose) + menu + nav + header.slice(lastDivClose);
+  else header = header.replace(/<\/header>$/i, menu + nav + '</header>');
   return html.replace(headerMatch[0], header);
 }
 
@@ -60,7 +74,8 @@ function ensureWeatherFooter(html) {
   if (existing) {
     let link = existing[0];
     if (!/site-link-icon/.test(link)) {
-      link = link.replace(/>([\s\S]*?)<\/a>$/i, `>${icon.weather}<span>$1</span></a>`);
+      const label = link.replace(/<[^>]+>/g, '').trim() || 'الطقس اليوم';
+      link = link.replace(/>[\s\S]*?<\/a>$/i, '>' + icons.weather + '<span>' + label + '</span></a>');
     }
     footer = footer.replace(existing[0], link);
     return { html: html.slice(0, footerStart) + footer + html.slice(footerEnd + 9), found: true };
@@ -71,7 +86,8 @@ function ensureWeatherFooter(html) {
   const outerClose = footer.lastIndexOf('</div>');
   const columnClose = footer.lastIndexOf('</div>', outerClose - 1);
   if (outerClose < 0 || columnClose < 0) return { html, found: false };
-  const link = `<a class="footer-weather-link" href="${WEATHER_URL}" target="_blank" rel="noopener noreferrer">${icon.weather}<span>الطقس اليوم</span></a>`;
+  const link = '<a class="footer-weather-link" href="' + WEATHER_URL +
+    '" target="_blank" rel="noopener noreferrer">' + icons.weather + '<span>الطقس اليوم</span></a>';
   footer = footer.slice(0, columnClose) + link + footer.slice(columnClose);
   return { html: html.slice(0, footerStart) + footer + html.slice(footerEnd + 9), found: true };
 }
@@ -79,12 +95,9 @@ function ensureWeatherFooter(html) {
 function ensureSiteScript(html, prefix) {
   const src = prefix + 'assets/js/site.js?v=' + VERSION;
   if (/assets\/js\/site\.js(?:\?[^"']*)?["']/i.test(html)) {
-    return html.replace(/(["'])[^"']*assets\/js\/site\.js(?:\?[^"']*)?\1/i, `"${src}"`);
+    return html.replace(/(["'])[^"']*assets\/js\/site\.js(?:\?[^"']*)?\1/i, '"' + src + '"');
   }
-  if (/<\/head>/i.test(html)) {
-    return html.replace(/<\/head>/i, `<script src="${src}" defer><\/script>\n</head>`);
-  }
-  return html;
+  return html.replace(/<\/head>/i, '<script src="' + src + '" defer></script>\n</head>');
 }
 
 function walk(dir) {
@@ -103,7 +116,7 @@ let withoutHeader = 0;
 let withoutFooter = 0;
 for (const file of walk(ROOT)) {
   let html = fs.readFileSync(file, 'utf8');
-  if (!/<body\b/i.test(html)) continue; // Ignore verification and non-page HTML files.
+  if (!/<body\b/i.test(html)) continue;
   const prefix = relativePrefix(file);
   const before = html;
   html = ensureNav(html, prefix);
@@ -117,4 +130,5 @@ for (const file of walk(ROOT)) {
     updated++;
   }
 }
-console.log(`Global navigation sync: ${updated} HTML files updated; ${withoutHeader} without a site header/nav; ${withoutFooter} without a supported footer grid.`);
+console.log('Global navigation sync: ' + updated + ' HTML files updated; ' +
+  withoutHeader + ' without a site header/nav; ' + withoutFooter + ' without a supported footer grid.');
