@@ -7,6 +7,7 @@ const gallery = JSON.parse(read('assets/data/sntf/gallery-index.json'));
 const sitemap = read('sitemap.xml');
 const home = read('index.html');
 const timetable = read('sectors/sntf.html');
+const routeDirectory = read('sectors/sitemap.html');
 const search = read('sectors/sntf-search.html');
 const station = read('sectors/sntf-station.html');
 const map = read('sectors/sntf-map.html');
