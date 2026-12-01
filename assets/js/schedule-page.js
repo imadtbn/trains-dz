@@ -19,7 +19,7 @@ function setMeta(item){
  const routeName=item.alt.replace(/^(?:نسخة\s+)?/,'').replace(/^جدول\s+/,'').replace(/^(?:مواقيت\s+)?(?:القطار|قطارات)\s+/,'').replace(/^إعلان عودة قطار\s+/,'').trim();
  const pageTitle='مواقيت قطار '+routeName+' | SNTF الجزائر';
  const description='مواقيت قطار '+routeName+' وفق جدول SNTF المصوّر. تعرّف على المسار والجدول المنشور وأيام التشغيل، مع أدوات تكبير صورة الجدول.';
- const pageUrl='https://imadtbn.github.io/trains-dz/sectors/sntf-schedule.html?schedule='+encodeURIComponent(item.id);
+ const pageUrl='https://imadtbn.github.io/trains-dz/timetables/'+encodeURIComponent(item.id)+'/';
  const imageUrl=new URL(item.path,root).href;
  document.title=pageTitle; els.title.textContent='مواقيت قطار '+routeName; els.category.textContent=category; els.crumb.textContent=item.alt; els.metaRoute.textContent=item.alt; els.metaCategory.textContent=category; els.metaSource.textContent=item.issuing_authority||'SNTF';els.art.textContent=item.alt;
  els.summary.textContent='راجع مواقيت قطار '+routeName+' في جدول SNTF المصوّر، وتحقق من أيام التشغيل والملاحظات المنشورة قبل السفر. يمكنك تكبير الجدول وفتحه بملء الشاشة.';

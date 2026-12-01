@@ -21,7 +21,7 @@ async function read(name,key){return readSntfData(name,key)}
 const params=new URL(location.href).searchParams;
 let trip,route,source,calendar,stations,calendars,exceptions,holidays,complete,date,from,to,image,scheduleImages=[];
 const station=id=>stations.find(s=>s.id===id)?.name||id;
-const canonicalTrip=()=>new URL('sntf-trip.html?'+new URLSearchParams({trip:trip.trip_id}),location.href).href;
+const canonicalTrip=()=>new URL('../../journeys/'+encodeURIComponent(trip.trip_id)+'/',location.href).href;
 const scheduledDateTime=value=>{
  const minutes=mins(value);
  if(!Number.isFinite(minutes))return null;
