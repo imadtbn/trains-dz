@@ -29,16 +29,19 @@ function title(html) {
 
 assert.match(title(home), /مواقيت القطار.*SNTF/i);
 assert.match(title(timetable), /مواقيت القطار.*SNTF/i);
+assert.match(title(routeDirectory), /خريطة قطارات الجزائر.*SNTF/i);
+assert.match(routeDirectory, /<link rel="canonical" href="https:\/\/imadtbn\.github\.io\/trains-dz\/sectors\/sitemap\.html">/);
 assert.match(hasDescription(home), /SNTF/);
 assert.match(hasDescription(timetable), /211 رحلة/);
 assert.match(hasDescription(search), /الرحلات المباشرة/);
 assert.match(hasDescription(station), /المغادرات والوصول/);
 assert.match(hasDescription(map), /السكك الحديدية/);
-const descriptions = [home, timetable, search, station, map].map(hasDescription);
+const descriptions = [home, timetable, routeDirectory, search, station, map].map(hasDescription);
 assert.equal(new Set(descriptions).size, descriptions.length, 'Landing page descriptions must be unique');
 assert.match(home, /مواقيت القطار SNTF في الجزائر 2026/);
-assert.match(timetable, /sntf-route-links/);
-assert.match(timetable, /sntf-schedule\.html\?schedule=/);
+assert.match(routeDirectory, /sntf-route-links/, 'Route links must live in the dedicated HTML sitemap');
+assert.match(routeDirectory, /sntf-schedule\.html\?schedule=/, 'The HTML sitemap must expose crawlable timetable links');
+assert.doesNotMatch(timetable, /sntf-route-links/, 'The timetable page must not duplicate the route directory');
 assert.match(schedule, /els\.canonical\.href=pageUrl/);
 assert.match(schedule, /مواقيت قطار /);
 assert.match(tripPage, /const pageTitle=`مواقيت قطار/);
@@ -62,7 +65,7 @@ for (const trip of activeTrips) {
 for (const image of gallery.images) {
   const url = base + 'sectors/sntf-schedule.html?schedule=' + encodeURIComponent(image.id);
   assert(urls.includes(url), 'Missing timetable URL from sitemap: ' + image.id);
-  assert(timetable.includes('sntf-schedule.html?schedule=' + encodeURIComponent(image.id)),
+  assert(routeDirectory.includes('sntf-schedule.html?schedule=' + encodeURIComponent(image.id)),
     'Missing crawlable internal link for timetable: ' + image.id);
 }
 assert.match(read('robots.txt'), /Allow: \/[\s\S]*Sitemap: https:\/\/imadtbn\.github\.io\/trains-dz\/sitemap\.xml/);
