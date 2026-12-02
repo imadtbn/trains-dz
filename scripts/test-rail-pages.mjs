@@ -4,6 +4,8 @@ import vm from 'node:vm';
 import * as engine from '../assets/js/sntf-trains/engine.js';
 import * as network from '../assets/js/sntf-trains/network.js';
 import {planJourney} from '../assets/js/sntf-trains/planner.js';
+import {sortJourneys} from '../assets/js/sntf-trains/journey-sort.js';
+import {journeyPageHref,timetablePageHref} from '../assets/js/sntf-trains/journey-links.js';
 import {stationPicker,searchStationCatalog} from '../assets/js/station-search.js';
 import {saveButton} from '../assets/js/favorites-store.js';
 import {scheduleViewerHref} from '../assets/js/sntf-trains/schedule-links.js';
@@ -27,7 +29,7 @@ async function smoke(mode,query=''){
  const document={getElementById:id=>nodes.get(id)||null,querySelectorAll:()=>[],addEventListener(){},dispatchEvent(){},createElement:()=>new Element(),body:new Element(),head:new Element()};
  const chain={addTo(){return this},bindPopup(){return this},on(){return this},remove(){},setView(){return this},fitBounds(){},getZoom(){return 8},invalidateSize(){},openPopup(){}};
  let geoRequests=0;const nav={geolocation:{getCurrentPosition(ok,fail){geoRequests++;fail({code:1})}}};
- const ctx={...engine,...network,planJourney,stationPicker,searchStationCatalog,scheduleViewerHref,saveButton,readSntfData,document,navigator:nav,URL,URLSearchParams,Intl,Date,Map,Set,Option:class extends Element{constructor(t,v){super();this.textContent=t;this.value=v}},CustomEvent:class{},setInterval(){},setTimeout,console:{error(...x){errors.push(x)},warn(...x){errors.push(x)}},location:{href:base+'sntf-'+file+'.html'+query,hash:'',assign(){}},localStorage:{getItem(){return null},setItem(){}},fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL(url),'utf8'))})};
+ const ctx={...engine,...network,planJourney,sortJourneys,journeyPageHref,timetablePageHref,stationPicker,searchStationCatalog,scheduleViewerHref,saveButton,readSntfData,document,navigator:nav,URL,URLSearchParams,Intl,Date,Map,Set,Option:class extends Element{constructor(t,v){super();this.textContent=t;this.value=v}},CustomEvent:class{},setInterval(){},setTimeout,console:{error(...x){errors.push(x)},warn(...x){errors.push(x)}},location:{href:base+'sntf-'+file+'.html'+query,hash:'',assign(){}},localStorage:{getItem(){return null},setItem(){}},fetch:async url=>({ok:true,json:async()=>JSON.parse(readFileSync(new URL(url),'utf8'))})};
  ctx.window={matchMedia:()=>({matches:false,addEventListener(){}}),addEventListener(){},history:{replaceState(){}},L:{map:()=>Object.create(chain),tileLayer:()=>Object.create(chain),circleMarker:()=>Object.create(chain)}};
  // Production module resolves data relative to itself; replace only that module URL for Node's VM.
  vm.createContext(ctx);vm.runInContext(runtime.replace('import.meta.url',JSON.stringify(new URL('../assets/js/sntf-trains/rail-runtime.js',import.meta.url).href)),ctx);
