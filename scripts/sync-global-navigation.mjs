@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const ROOT = process.cwd();
 const WEATHER_URL = 'https://imadtbn.github.io/weather-today/?city=gps-location';
-const VERSION = '20261201-global-nav-weather';
+const VERSION = '20261202-weather-footer-icon-sync';
 const icons = {
   sitemap: '<svg class="site-link-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6v5H4zM14 5h6v5h-6zM9 15h6v5H9z"/><path d="M7 10v2.5h10V10M12 12.5V15"/></svg>',
   weather: '<svg class="site-link-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7 8.5 4.8 4.8 0 0 0 7 18Z"/><path d="M8 3v2M16 3v2M3 9h2M19 9h2"/></svg>'
