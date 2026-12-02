@@ -211,6 +211,11 @@ function addWeatherFooterLink() {
   link.innerHTML = '<span>الطقس اليوم</span>';
   links.append(link);
 }
+// Apply the shared shell and page classes on every generated SEO landing page.
+normalizeStaticPageShell();
+addSitemapNavigation();
+addWeatherFooterLink();
+
 function onlineState() {
   const note = document.querySelector('.offline-note');
   if (note) note.hidden = navigator.onLine;
