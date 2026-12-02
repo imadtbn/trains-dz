@@ -163,7 +163,7 @@ gtag('config','G-Z13M4VEL7B');
 <div><strong>قطارات الجزائر <span dir="ltr">/ Trains DZ</span></strong><p>دليل مستقل لمواقيت القطارات والمحطات. الأوقات مجدولة وليست تتبعًا مباشرًا.</p></div>
 <div><a href="https://www.sntf.dz/" target="_blank" rel="noopener">موقع SNTF الرسمي ↗</a><a href="../index.html">الرئيسية</a><a href="sntf.html">الجداول والخدمات</a><a href="../about.html">عن المنصة والبيانات</a><a href="../contact.html">التواصل والدعم</a><a href="../favorites.html">المفضلة</a><a class="footer-weather-link" href="https://imadtbn.github.io/weather-today/?city=gps-location" target="_blank" rel="noopener noreferrer"><span>الطقس اليوم</span></a></div>
 </div></footer>
-<script src="../assets/js/site.js?v=20261201-global-nav-weather" defer></script>
+<script src="../assets/js/site.js?v=20261202-weather-footer-icon-sync" defer></script>
 <script src="../assets/js/share.js?v=20261001-2" defer></script>
 <script>
 (()=>{const input=document.getElementById('route-filter');const output=document.getElementById('route-filter-count');const groups=[...document.querySelectorAll('.sntf-route-links>div')];if(!input||!output)return;const links=groups.flatMap(group=>[...group.querySelectorAll('li')]);function filter(){const q=input.value.trim().toLocaleLowerCase('ar');let shown=0;for(const li of links){const match=!q||li.textContent.toLocaleLowerCase('ar').includes(q);li.hidden=!match;if(match)shown++;}for(const group of groups){group.hidden=!group.querySelector('li:not([hidden])');}output.textContent=q?shown+' نتيجة من '+links.length+' رابط':'تظهر جميع الروابط ('+links.length+')';}input.addEventListener('input',filter);filter();})();
