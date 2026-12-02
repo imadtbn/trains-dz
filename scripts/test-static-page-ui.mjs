@@ -8,7 +8,10 @@ for(const root of ['journeys','timetables'])for(const dir of readdirSync(root,{w
 assert.equal(pages.filter(p=>p.startsWith('journeys/')).length,211,'Expected all 211 journey pages');
 assert.equal(pages.filter(p=>p.startsWith('timetables/')).length,30,'Expected all 30 timetable pages');
 assert.match(js,/normalizeStaticPageShell\(\)/);
-assert.match(js,/seo-static-page/);\nassert.match(js,/normalizeStaticPageShell\\(\\);\\s*addSitemapNavigation\\(\\);\\s*addWeatherFooterLink\\(\\);/,'Static page shell initializers must run on page load');\nassert.match(js,/header\\.classList\\.add\\('google-anno-skip'\\)/,'Static page header must skip Google annotation overlays');\nassert.match(js,/mark\\.className = 'brand-mark'/,'Static page brand icon must use the shared brand mark wrapper');
+assert.match(js,/seo-static-page/);
+assert.match(js,/normalizeStaticPageShell\\(\\);\\s*addSitemapNavigation\\(\\);\\s*addWeatherFooterLink\\(\\);/,'Static page shell initializers must run on page load');
+assert.match(js,/header\\.classList\\.add\\('google-anno-skip'\\)/,'Static page header must skip Google annotation overlays');
+assert.match(js,/mark\\.className = 'brand-mark'/,'Static page brand icon must use the shared brand mark wrapper');
 for(const label of ['الرئيسية','خطط رحلتك','لوحة المحطة','الخريطة','الجداول والخدمات','تواصل معنا','المفضلة','خريطة الموقع'])assert(js.includes(label),'Missing shared navigation item: '+label);
 for(const label of ['موقع SNTF الرسمي','البوابة الجزائرية','الطقس اليوم','عن المنصة والبيانات','التواصل والدعم','المفضلة'])assert(js.includes(label),'Missing shared footer item: '+label);
 for(const selector of ['.page-hero','.breadcrumbs','main dl','main figure','main table','main a.button','.footer-links','.seo-static-page .brand-mark','.seo-static-page .page-hero h1'])assert(css.includes(selector),'Missing shared static-page styling: '+selector);
