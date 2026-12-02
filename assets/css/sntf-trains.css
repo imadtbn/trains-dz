@@ -175,3 +175,24 @@ body.map-expanded{overflow:hidden}
 .trip-route-group ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:.55rem 1.25rem;margin:0;padding-inline-start:1.2rem}
 .trip-route-group li{min-width:0;line-height:1.7}
 .trip-route-group a{text-decoration:underline;text-underline-offset:.2em}
+
+
+/* Journey search: selectable result ordering and compact, touch-friendly actions. */
+.journey-sort{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap;margin:12px 0 15px;padding:10px 12px;border:1px solid #d7e6ec;border-radius:11px;background:#f5fafc}
+.journey-sort label{font-size:13px;font-weight:800;color:#234b60}
+.journey-sort select{width:min(100%,220px);min-height:42px;border:1px solid #b7cbd6;border-radius:9px;padding:7px 10px;background:#fff;color:var(--ink);font:inherit;font-size:13px}
+.journey-card{overflow:hidden}
+.journey-card-head strong{line-height:1.5}
+.journey-card-head>span{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.journey-card .journey-links{gap:7px}
+.journey-card .journey-links .photo-source{margin-top:5px}
+.journey-schedule-link{background:#fff7e8;color:#805514;border:1px solid #ead8b2}
+.journey-schedule-link:hover,.journey-schedule-link:focus-visible{background:#ffefcf}
+@media(max-width:680px){
+ .journey-sort{align-items:stretch;flex-direction:column;gap:5px;padding:9px}
+ .journey-sort select{width:100%;min-height:44px}
+ .journey-card-head{gap:6px}
+ .journey-card-head>span{width:100%;justify-content:flex-start}
+ .journey-card .journey-links{display:grid;grid-template-columns:1fr}
+ .journey-card .journey-links .photo-source{width:100%;justify-content:center;min-height:40px}
+}
