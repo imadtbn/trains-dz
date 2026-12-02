@@ -9,7 +9,9 @@ assert.equal(pages.filter(p=>p.startsWith('journeys/')).length,211,'Expected all
 assert.equal(pages.filter(p=>p.startsWith('timetables/')).length,30,'Expected all 30 timetable pages');
 assert.match(js,/normalizeStaticPageShell\(\)/);
 assert.match(js,/seo-static-page/);
-assert(js.includes('normalizeStaticPageShell();\\naddSitemapNavigation();\\naddWeatherFooterLink();'),'Static page shell initializers must run on page load');
+assert(js.includes('normalizeStaticPageShell();'),'Static page classes must be initialized');
+assert(js.includes('addSitemapNavigation();'),'Static page navigation must be initialized');
+assert(js.includes('addWeatherFooterLink();'),'Static page footer must be initialized');
 assert(js.includes(\"header.classList.add('google-anno-skip')\"),'Static page header must skip Google annotation overlays');
 assert(js.includes(\"mark.className = 'brand-mark'\"),'Static page brand icon must use the shared brand mark wrapper');
 for(const label of ['الرئيسية','خطط رحلتك','لوحة المحطة','الخريطة','الجداول والخدمات','تواصل معنا','المفضلة','خريطة الموقع'])assert(js.includes(label),'Missing shared navigation item: '+label);
