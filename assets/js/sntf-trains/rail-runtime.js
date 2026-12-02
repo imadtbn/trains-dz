@@ -3,6 +3,7 @@ import {saveButton} from '../favorites-store.js?v=20261001-favorites';
 import {dayParts,dayISO,recordsAtStation,eligible,formatTime,countdown,classify,mins} from "./engine.js";
 import {planJourney} from "./planner.js?v=20261009-partial-search";
 import {sortJourneys} from "./journey-sort.js?v=20261202-search-order";
+import {journeyPageHref,timetablePageHref} from "./journey-links.js?v=20261202-indexable-links";
 import {railwayCategories,categoryRoutes,canonicalRouteId,routeTrips,routeStopSummary,lineRoutes,lineSummary,stationLineServices,eligibleStationIdsByCategory} from "./network.js?v=20260928-catalog-audit";
 import {scheduleViewerHref} from "./schedule-links.js?v=20261004-viewer-links";
 import {readSntfData} from "./data-source.js?v=20261024-shared-db";
@@ -44,7 +45,7 @@ const name=id=>station(id)?.name||id;
 const routeFor=id=>state.routes.find(r=>r.id===id);
 const lineFor=id=>state.lines.find(l=>l.id===id);
 const canonical=id=>canonicalRouteId(routeFor(id)||{id});
-const tripPageLink=(trip,date,from='',to='')=>{const query=new URLSearchParams({trip:trip.trip_id,date});if(from)query.set('from',from);if(to)query.set('to',to);return 'sntf-trip.html?'+query.toString()};
+const tripPageLink=trip=>journeyPageHref(trip);
 const categoryLabel=Object.fromEntries(railwayCategories.map(category=>[category.id,category.label]));
 const serviceLabel={daily:"كل يوم",friday_holiday:"الجمعة والأعياد",weekday_not_friday:"عدا الجمعة والأعياد",except_friday:"عدا الجمعة",friday_only:"الجمعة فقط"};
 const serviceName=id=>state.calendars.find(c=>c.id===id)?.label||serviceLabel[id]||id;
@@ -196,7 +197,7 @@ const journeyTime = ms => `<time datetime="${new Date(ms).toISOString()}">${esc(
 function journeyScheduleHref(leg){
  const route=routeFor(leg.trip.route_id),source=state.sources.find(s=>s.id===leg.trip.source_id);
  const image=source?.kind==='official-timetable-image'&&source.url?.includes('/assets/train-schedules/')?'../assets/train-schedules/'+source.url.split('/assets/train-schedules/')[1]:route?.schedule_image;
- return image?scheduleViewerHref(image,state.schedules):'';
+ return image?timetablePageHref(image,state.schedules):'';
 }
 function journeyLeg(leg){
  const stops=leg.trip.stop_times.slice(leg.fromIndex,leg.toIndex+1);
@@ -206,13 +207,13 @@ function journeyLeg(leg){
   const arrival=stop.arrival==null?'—':formatTime(stop.arrival),departure=stop.departure==null?'—':formatTime(stop.departure);
   return `<li><span>${esc(name(stop.station_id))}</span><span><time dir="ltr">${esc(arrival)}</time> وصول · <time dir="ltr">${esc(departure)}</time> مغادرة</span></li>`;
  }).join('');
- return `<div class="journey-leg"><div><strong>${esc(name(leg.from))} ← ${esc(name(leg.to))}</strong><span>القطار ${esc(leg.trip.train_number||'غير محدد')} · ${esc(serviceName(leg.trip.service_id))}</span></div><div class="journey-times">${journeyTime(leg.departure)} ← ${journeyTime(leg.arrival)}</div><a class="photo-source" href="${esc(tripPageLink(leg.trip,leg.serviceDate,leg.from,leg.to))}">صفحة القطار وكل توقفاته ←</a><details><summary>تفاصيل الرحلة ومحطات التوقف (${stops.length})</summary><ol class="stop-list">${list}</ol><p class="minor">${esc(source?.name||'جدول مصور')} · ${esc(leg.serviceDate)}</p>${sourceLink}</details></div>`;
+ return `<div class="journey-leg"><div><strong>${esc(name(leg.from))} ← ${esc(name(leg.to))}</strong><span>القطار ${esc(leg.trip.train_number||'غير محدد')} · ${esc(serviceName(leg.trip.service_id))}</span></div><div class="journey-times">${journeyTime(leg.departure)} ← ${journeyTime(leg.arrival)}</div><a class="photo-source" href="${esc(tripPageLink(leg.trip))}">صفحة القطار وكل توقفاته ←</a><details><summary>تفاصيل الرحلة ومحطات التوقف (${stops.length})</summary><ol class="stop-list">${list}</ol><p class="minor">${esc(source?.name||'جدول مصور')} · ${esc(leg.serviceDate)}</p>${sourceLink}</details></div>`;
 }
 function journeyCard(item,index){
  const transfer=Boolean(item.second),first=transfer?item.first:item,last=transfer?item.second:item;
  const title=transfer?`تبديل في ${name(item.station)} · انتظار ${journeyDuration(item.wait)}`:'رحلة مباشرة';
  const legs=transfer?[first,last]:[first];
- const links=legs.map((leg,i)=>`<a class="photo-source" href="${esc(tripPageLink(leg.trip,leg.serviceDate,leg.from,leg.to))}">${transfer?'القطار '+(i+1):'صفحة الرحلة'} · ${esc(leg.trip.train_number||'غير محدد')} ←</a>${journeyScheduleHref(leg)?`<a class="photo-source journey-schedule-link" href="${esc(journeyScheduleHref(leg))}">الجدول المصور${transfer?' · '+(i+1):''} ↗</a>`:''}`).join('');
+ const links=legs.map((leg,i)=>`<a class="photo-source" href="${esc(tripPageLink(leg.trip))}">${transfer?'القطار '+(i+1):'صفحة الرحلة'} · ${esc(leg.trip.train_number||'غير محدد')} ←</a>${journeyScheduleHref(leg)?`<a class="photo-source journey-schedule-link" href="${esc(journeyScheduleHref(leg))}">الجدول المصور${transfer?' · '+(i+1):''} ↗</a>`:''}`).join('');
  return `<article class="journey-card"><div class="journey-card-head"><strong>${esc(title)}</strong><span>${journeyTime(first.departure)} ← ${journeyTime(last.arrival)}</span></div><p class="minor">${esc(name(first.from))} ← ${esc(name(last.to))} · المدة ${esc(journeyDuration((last.arrival-first.departure)/60000))}</p><div class="journey-links">${links}</div><details class="journey-extra"><summary>التوقفات والتذكيرات</summary>${journeyLeg(first)}${transfer?journeyLeg(last):''}<div class="journey-actions"><button class="button outline" type="button" data-calendar="${index}">إضافة تذكير إلى التقويم</button><button class="button outline" type="button" data-remind="${index}">تنبيه أثناء فتح الصفحة</button></div></details></article>`;
 }
 function populateJourneyStations(){
@@ -240,9 +241,8 @@ function renderJourneyResults(){
  const section=(title,items,offset,key)=>`<h3>${title} <span class="chip">${items.length}</span></h3>`+(items.length?`<div class="journey-list">${items.slice(0,state.journeyLimit[key]).map((x,i)=>journeyCard(x,offset+i)).join('')}</div>${items.length>state.journeyLimit[key]?`<button class="button outline journey-more" type="button" data-more-journeys="${key}">عرض المزيد (${items.length-state.journeyLimit[key]})</button>`:''}`:'<div class="empty">لا توجد رحلة مدخلة مطابقة لهذا التاريخ والاتجاه.</div>');
  const sortControl=orderedDirect.length+orderedConnections.length>1?`<div class="journey-sort"><label for="journey-sort">ترتيب النتائج</label><select id="journey-sort"><option value="departure"${state.journeySort==='departure'?' selected':''}>أقرب انطلاق</option><option value="arrival"${state.journeySort==='arrival'?' selected':''}>أقرب وصول</option><option value="duration"${state.journeySort==='duration'?' selected':''}>أقصر مدة</option></select></div>`:'';
  const partial = departuresOnly.length ? '<h3>مغادرات موثقة دون وقت وصول</h3><div class="journey-list">'+departuresOnly.map(leg=>{
-   const route=routeFor(leg.trip.route_id),img=route?.schedule_image;
-   const viewer=img?scheduleViewerHref(img,state.schedules):'';
-   return '<article class="journey-card"><div class="journey-card-head"><strong>'+esc(name(leg.from))+' ← '+esc(name(leg.to))+'</strong><span>'+journeyTime(leg.departure)+'</span></div><p class="minor">وقت المغادرة موثق؛ وقت الوصول والمدة غير منشورين.</p><div class="journey-links"><a class="photo-source" href="'+esc(tripPageLink(leg.trip,leg.serviceDate,leg.from,leg.to))+'">تفاصيل الرحلة ←</a>'+(viewer?'<a class="photo-source" href="'+esc(viewer)+'">الإعلان الرسمي ↗</a>':'')+'</div></article>';
+   const viewer=journeyScheduleHref(leg);
+   return '<article class="journey-card"><div class="journey-card-head"><strong>'+esc(name(leg.from))+' ← '+esc(name(leg.to))+'</strong><span>'+journeyTime(leg.departure)+'</span></div><p class="minor">وقت المغادرة موثق؛ وقت الوصول والمدة غير منشورين.</p><div class="journey-links"><a class="photo-source" href="'+esc(tripPageLink(leg.trip))+'">تفاصيل الرحلة ←</a>'+(viewer?'<a class="photo-source" href="'+esc(viewer)+'">الجدول المصور ↗</a>':'')+'</div></article>';
   }).join('')+'</div>' : '';
  const emptyNotice=!direct.length&&!connections.length&&!departuresOnly.length?'<p class="journey-notice">لم نعثر على رحلة منشورة مطابقة للبحث. قد تكون بيانات الرحلات أو أوقات هذه المحطات غير مكتملة؛ عدم ظهور نتيجة لا يعني عدم وجود قطارات. <a href="sntf.html">راجع الجداول المصورة ←</a></p>':'';
  $('journey-results').innerHTML=notice+emptyNotice+partial+sortControl+section('الرحلات المباشرة',orderedDirect,0,'direct')+section('رحلات بتبديل واحد',orderedConnections,orderedDirect.length,'connections');
