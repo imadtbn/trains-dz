@@ -46,13 +46,13 @@ function addSitemapNavigation() {
     const link = document.createElement('a');
     link.href = sitemapUrl;
     link.dataset.globalSitemapLink = 'true';
-    link.innerHTML = icon('sitemap') + '<span>خريطة الموقع</span>';
+    link.innerHTML = '<span>خريطة الموقع</span>';
     nav.append(link);
   } else {
     const link = nav.querySelector('a[href*="sitemap.html"]');
-    if (link && !link.querySelector('.site-link-icon')) {
+    if (link) {
       const label = link.textContent.trim() || 'خريطة الموقع';
-      link.innerHTML = icon('sitemap') + `<span>${label}</span>`;
+      link.innerHTML = `<span>${label}</span>`;
     }
   }
 
@@ -109,7 +109,7 @@ function addWeatherFooterLink() {
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
   link.className = 'footer-weather-link';
-  link.innerHTML = icon('weather') + '<span>الطقس اليوم</span>';
+  link.innerHTML = '<span>الطقس اليوم</span>';
   links.append(link);
 }
 

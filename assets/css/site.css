@@ -2866,3 +2866,24 @@ canvas {
 @media (max-width: 760px) {
   #site-nav a:has(.site-link-icon) { justify-content: flex-start; }
 }
+
+
+/* Use the same single CSS-mask icon system for sitemap and weather links. */
+#site-nav a[href*="sitemap.html"] { --nav-link-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='6' rx='1'/%3E%3Crect x='14' y='3' width='7' height='6' rx='1'/%3E%3Crect x='8.5' y='16' width='7' height='5' rx='1'/%3E%3Cpath d='M6.5 9v3h11V9m-5.5 3v4'/%3E%3C/svg%3E"); }
+.site-foot .footer-weather-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.site-foot .footer-weather-link::before {
+  content: "";
+  display: inline-block;
+  flex: 0 0 17px;
+  width: 17px;
+  height: 17px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7 8.5 4.8 4.8 0 0 0 7 18Z'/%3E%3Cpath d='M8 3v2m8-2v2M3 9h2m14 0h2'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 18h10a4 4 0 0 0 .4-8A5.5 5.5 0 0 0 7 8.5 4.8 4.8 0 0 0 7 18Z'/%3E%3Cpath d='M8 3v2m8-2v2M3 9h2m14 0h2'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.site-foot .footer-weather-link .site-link-icon,
+#site-nav a .site-link-icon { display: none !important; }
