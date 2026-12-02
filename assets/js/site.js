@@ -18,6 +18,69 @@ function addSitemapNavigation() {
   const headRow = header?.querySelector('.head-row') || header;
   if (!header || !headRow) return;
 
+  const isStaticPage = /\\/(journeys|timetables)\\//.test(location.pathname);
+  if (!isStaticPage) {
+    let existingNav = headRow.querySelector('#site-nav');
+    if (!existingNav) {
+      existingNav = document.createElement('nav');
+      existingNav.id = 'site-nav';
+      existingNav.setAttribute('aria-label', 'التنقل الرئيسي');
+      const items = [
+        ['الرئيسية', rootPath],
+        ['خطط رحلتك', new URL('sectors/sntf-search.html', root).pathname],
+        ['لوحة المحطة', new URL('sectors/sntf-station.html', root).pathname],
+        ['الخريطة', new URL('sectors/sntf-map.html', root).pathname],
+        ['الجداول والخدمات', new URL('sectors/sntf.html', root).pathname],
+        ['خريطة الموقع', new URL('sectors/sitemap.html', root).pathname],
+        ['تواصل معنا', new URL('contact.html', root).pathname],
+        ['المفضلة', new URL('favorites.html', root).pathname]
+      ];
+      for (const [label, href] of items) {
+        const link = document.createElement('a');
+        link.href = href;
+        link.textContent = label;
+        existingNav.append(link);
+      }
+      headRow.append(existingNav);
+    }
+    if (!existingNav.querySelector('a[href*="sitemap.html"]')) {
+      const link = document.createElement('a');
+      link.href = sitemapUrl;
+      link.innerHTML = '<span>خريطة الموقع</span>';
+      existingNav.append(link);
+    }
+    let existingMenu = headRow.querySelector('.menu-toggle');
+    if (!existingMenu) {
+      existingMenu = document.createElement('button');
+      existingMenu.type = 'button';
+      existingMenu.className = 'menu-toggle';
+      existingMenu.setAttribute('aria-label', 'فتح القائمة');
+      existingMenu.setAttribute('aria-expanded', 'false');
+      existingMenu.setAttribute('aria-controls', 'site-nav');
+      existingMenu.textContent = '☰';
+      headRow.insertBefore(existingMenu, existingNav);
+    }
+    existingMenu.addEventListener('click', () => {
+      const open = existingMenu.getAttribute('aria-expanded') !== 'true';
+      existingMenu.setAttribute('aria-expanded', String(open));
+      existingNav.classList.toggle('open', open);
+    });
+    existingNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        existingNav.classList.remove('open');
+        existingMenu.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && existingNav.classList.contains('open')) {
+        existingNav.classList.remove('open');
+        existingMenu.setAttribute('aria-expanded', 'false');
+        existingMenu.focus();
+      }
+    });
+    return;
+  }
+
   header.classList.add('google-anno-skip');
   let brand = headRow.querySelector('.brand');
   if (brand) {
