@@ -18,7 +18,7 @@ function addSitemapNavigation() {
   const headRow = header?.querySelector('.head-row') || header;
   if (!header || !headRow) return;
 
-  const isStaticPage = /\\/(journeys|timetables)\\//.test(location.pathname);
+  const isStaticPage = /\/(journeys|timetables)\//.test(location.pathname);
   if (!isStaticPage) {
     let existingNav = headRow.querySelector('#site-nav');
     if (!existingNav) {
