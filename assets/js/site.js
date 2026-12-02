@@ -113,24 +113,27 @@ function normalizeStaticPageShell() {
 function addWeatherFooterLink() {
   const footer = document.querySelector('footer.site-foot');
   if (!footer) return;
-  const grid = footer.querySelector('.footer-grid') || footer;
-  const rootLink = (path) => new URL(path, root).pathname;
-  grid.innerHTML = `
-    <div class="footer-about">
-      <strong>قطارات الجزائر <span dir="ltr">/ Trains DZ</span></strong>
-      <p>دليل مستقل لمواقيت القطارات والمحطات. الأوقات مجدولة وليست تتبعًا مباشرًا.</p>
-    </div>
-    <div class="footer-links">
-      <a href="https://www.sntf.dz/" target="_blank" rel="noopener noreferrer">موقع SNTF الرسمي ↗</a>
-      <a href="https://imadtbn.github.io/dz_portal/">البوابة الجزائرية ↗</a>
-      <a href="https://imadtbn.github.io/weather-today/?city=gps-location" target="_blank" rel="noopener noreferrer" class="footer-weather-link"><span>الطقس اليوم ↗</span></a>
-      <a href="${rootLink('about.html')}">عن المنصة والبيانات</a>
-      <a href="${rootLink('contact.html')}">التواصل والدعم</a>
-      <a href="${rootLink('favorites.html')}">المفضلة</a>
-    </div>`;
-}
-  const footer = document.querySelector('footer.site-foot');
-  if (!footer || footer.querySelector('a[href*="weather-today"]')) return;
+
+  if (document.body.classList.contains('seo-static-page')) {
+    const grid = footer.querySelector('.footer-grid') || footer;
+    const rootLink = (path) => new URL(path, root).pathname;
+    grid.innerHTML = `
+      <div class="footer-about">
+        <strong>قطارات الجزائر <span dir="ltr">/ Trains DZ</span></strong>
+        <p>دليل مستقل لمواقيت القطارات والمحطات. الأوقات مجدولة وليست تتبعًا مباشرًا.</p>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.sntf.dz/" target="_blank" rel="noopener noreferrer">موقع SNTF الرسمي ↗</a>
+        <a href="https://imadtbn.github.io/dz_portal/">البوابة الجزائرية ↗</a>
+        <a href="https://imadtbn.github.io/weather-today/?city=gps-location" target="_blank" rel="noopener noreferrer" class="footer-weather-link"><span>الطقس اليوم ↗</span></a>
+        <a href="${rootLink('about.html')}">عن المنصة والبيانات</a>
+        <a href="${rootLink('contact.html')}">التواصل والدعم</a>
+        <a href="${rootLink('favorites.html')}">المفضلة</a>
+      </div>`;
+    return;
+  }
+
+  if (footer.querySelector('a[href*="weather-today"]')) return;
   let links = footer.querySelector('.footer-grid > div:last-child');
   if (!links) {
     const grid = footer.querySelector('.footer-grid') || footer;
@@ -145,11 +148,6 @@ function addWeatherFooterLink() {
   link.innerHTML = '<span>الطقس اليوم</span>';
   links.append(link);
 }
-
-normalizeStaticPageShell();
-addSitemapNavigation();
-addWeatherFooterLink();
-
 function onlineState() {
   const note = document.querySelector('.offline-note');
   if (note) note.hidden = navigator.onLine;
