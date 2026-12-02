@@ -22,14 +22,11 @@ function ensureNav(html, prefix) {
     let nav = navMatch[0];
     const existing = nav.match(/<a\b[^>]*href=["'][^"']*sitemap\.html[^"']*["'][^>]*>[\s\S]*?<\/a>/i);
     if (existing) {
-      let link = existing[0];
-      if (!/site-link-icon/.test(link)) {
-        const label = link.replace(/<[^>]+>/g, '').trim() || 'خريطة الموقع';
-        link = link.replace(/>[\s\S]*?<\/a>$/i, '>' + icons.sitemap + '<span>' + label + '</span></a>');
-      }
+      const label = existing[0].replace(/<svg\b[^>]*class=["'][^"']*site-link-icon[^"']*["'][^>]*>[\s\S]*?<\/svg>/gi, '').replace(/<[^>]+>/g, '').trim() || 'خريطة الموقع';
+      const link = existing[0].replace(/>[\s\S]*?<\/a>$/i, '><span>' + label + '</span></a>');
       nav = nav.replace(existing[0], link);
     } else {
-      nav = nav.replace(/<\/nav>$/i, '<a href="' + sitemapHref + '">' + icons.sitemap + '<span>خريطة الموقع</span></a></nav>');
+      nav = nav.replace(/<\/nav>$/i, '<a href="' + sitemapHref + '"><span>خريطة الموقع</span></a></nav>');
     }
     let output = html.replace(navMatch[0], nav);
     const headerStart = output.search(/<header\b[^>]*class=["'][^"']*site-head/i);
@@ -55,7 +52,7 @@ function ensureNav(html, prefix) {
   ];
   const nav = '<nav id="site-nav" aria-label="التنقل الرئيسي">' +
     links.map(([label, href]) => '<a href="' + href + '">' +
-      (label === 'خريطة الموقع' ? icons.sitemap : '') + '<span>' + label + '</span></a>').join('') +
+      '<span>' + label + '</span></a>').join('') +
     '</nav>';
   let header = headerMatch[0];
   const lastDivClose = header.lastIndexOf('</div>');
@@ -72,11 +69,8 @@ function ensureWeatherFooter(html) {
   let footer = html.slice(footerStart, footerEnd + 9);
   const existing = footer.match(/<a\b[^>]*href=["'][^"']*weather-today[^"']*["'][^>]*>[\s\S]*?<\/a>/i);
   if (existing) {
-    let link = existing[0];
-    if (!/site-link-icon/.test(link)) {
-      const label = link.replace(/<[^>]+>/g, '').trim() || 'الطقس اليوم';
-      link = link.replace(/>[\s\S]*?<\/a>$/i, '>' + icons.weather + '<span>' + label + '</span></a>');
-    }
+    const label = existing[0].replace(/<svg\b[^>]*class=["'][^"']*site-link-icon[^"']*["'][^>]*>[\s\S]*?<\/svg>/gi, '').replace(/<[^>]+>/g, '').trim() || 'الطقس اليوم';
+    const link = existing[0].replace(/>[\s\S]*?<\/a>$/i, '><span>' + label + '</span></a>');
     footer = footer.replace(existing[0], link);
     return { html: html.slice(0, footerStart) + footer + html.slice(footerEnd + 9), found: true };
   }
@@ -87,7 +81,7 @@ function ensureWeatherFooter(html) {
   const columnClose = footer.lastIndexOf('</div>', outerClose - 1);
   if (outerClose < 0 || columnClose < 0) return { html, found: false };
   const link = '<a class="footer-weather-link" href="' + WEATHER_URL +
-    '" target="_blank" rel="noopener noreferrer">' + icons.weather + '<span>الطقس اليوم</span></a>';
+    '" target="_blank" rel="noopener noreferrer"><span>الطقس اليوم</span></a>';
   footer = footer.slice(0, columnClose) + link + footer.slice(columnClose);
   return { html: html.slice(0, footerStart) + footer + html.slice(footerEnd + 9), found: true };
 }
