@@ -105,7 +105,7 @@ function addSitemapNavigation() {
 
 function normalizeStaticPageShell() {
   const path = location.pathname;
-  if (/\\/(journeys|timetables)\\//.test(path)) {
+  if (/\/(journeys|timetables)\//.test(path)) {
     document.body.classList.add('seo-static-page');
     document.body.classList.add(path.includes('/journeys/') ? 'seo-journey-page' : 'seo-timetable-page');
   }
