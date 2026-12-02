@@ -196,7 +196,7 @@ const journeyDuration = minutes => `${Math.floor(minutes/60)} س ${Math.round(mi
 const journeyTime = ms => `<time datetime="${new Date(ms).toISOString()}">${esc(journeyClock(ms))} <small>${esc(journeyDay(ms))}</small></time>`;
 function journeyScheduleHref(leg){
  const route=routeFor(leg.trip.route_id),source=state.sources.find(s=>s.id===leg.trip.source_id);
- const image=source?.kind==='official-timetable-image'&&source.url?.includes('/assets/train-schedules/')?'../assets/train-schedules/'+source.url.split('/assets/train-schedules/')[1]:route?.schedule_image;
+ const image=source?.kind==='official-timetable-image'&&typeof source.url==='string'?source.url:route?.schedule_image;
  return image?timetablePageHref(image,state.schedules):'';
 }
 function journeyLeg(leg){
