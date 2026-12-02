@@ -3122,3 +3122,46 @@ canvas {
   .seo-static-page main a.button { transition: none; }
   .seo-static-page main a.button:hover { transform: none; }
 }
+
+/* Content hierarchy for generated journey and timetable landing pages. */
+.seo-static-page main > section:not(.page-hero){position:relative;margin-block:20px;padding:clamp(20px,3vw,30px);border-color:#dce7df;box-shadow:0 8px 26px rgb(16 46 53 / 6%)}
+.seo-static-page main > section:not(.page-hero) > h2{display:flex;align-items:center;gap:11px;margin-bottom:18px;padding-bottom:13px}
+.seo-static-page main > section:not(.page-hero) > h2::before{content:"";flex:0 0 5px;align-self:stretch;min-height:25px;border-radius:5px;background:linear-gradient(180deg,#08795e,#b6d98c)}
+.seo-static-page main > section:not(.page-hero) > p{max-width:920px}
+.seo-static-page main dl > div{display:flex;flex-direction:column;justify-content:center;min-height:86px;padding:15px 16px;background:linear-gradient(145deg,#fbfdfb,#f2f7f2);transition:border-color .18s ease,transform .18s ease}
+.seo-static-page main dl > div:hover{border-color:#b9d4c2;transform:translateY(-2px)}
+.seo-static-page main dd{font-size:clamp(14px,1.5vw,17px);line-height:1.65}
+.seo-journey-page main > section:nth-of-type(2) dl > div:nth-child(-n+2){min-height:102px;background:linear-gradient(145deg,#edf7ef,#e5f2e8);border-color:#cfe2d2}
+.seo-journey-page main > section:nth-of-type(2) dl > div:nth-child(-n+2) dd{color:#075e4b;font-size:clamp(17px,2vw,21px)}
+.seo-journey-page main > section:nth-of-type(3) > div[style*="overflow-x"]{margin-top:16px;overflow:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;scrollbar-color:#9db9a7 #edf3ee;box-shadow:0 2px 10px rgb(16 46 53 / 4%)}
+.seo-journey-page main > section:nth-of-type(3) table{min-width:590px;font-size:14px}
+.seo-journey-page main > section:nth-of-type(3) th{position:sticky;top:0;z-index:1;padding-block:13px;background:#e6f0e8}
+.seo-journey-page main > section:nth-of-type(3) td{padding-block:12px;font-variant-numeric:tabular-nums}
+.seo-journey-page main > section:nth-of-type(3) tbody tr{transition:background-color .15s ease}
+.seo-journey-page main > section:nth-of-type(3) tbody tr:hover{background:#edf7ef}
+.seo-journey-page main > section:nth-of-type(3) td:first-child{color:#173f3d;font-weight:800}
+.seo-journey-page main > figure{margin-block:22px;padding:clamp(12px,2vw,20px);border-color:#dce7df;background:linear-gradient(145deg,#fff,#f4f8f4);box-shadow:0 8px 24px rgb(16 46 53 / 5%)}
+.seo-journey-page main > figure img{max-height:620px}
+.seo-timetable-page main > section:nth-of-type(2) figure{margin:18px 0 4px;padding:clamp(10px,2vw,20px);background:#f4f7f3;border-color:#d8e4da}
+.seo-timetable-page main > section:nth-of-type(2) figure a{display:grid;place-items:center;min-height:180px;padding:10px;border-radius:10px;background:#e9efea}
+.seo-timetable-page main > section:nth-of-type(2) figure img{width:100%;max-width:1100px;max-height:76vh;object-fit:contain;filter:drop-shadow(0 5px 12px rgb(16 46 53 / 10%))}
+.seo-timetable-page main > section:nth-of-type(2) figcaption{margin-top:8px;font-size:13px}
+.seo-timetable-page main > section:nth-of-type(3){background:linear-gradient(145deg,#fff,#f7faf6)}
+.seo-static-page main > p:last-of-type{gap:12px;margin-block:26px 30px}
+.seo-static-page main > p:last-of-type a{min-width:0}
+.seo-static-page main > p:last-of-type a:not(.button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 15px;border:1px solid #cbded0;border-radius:10px;background:#f2f7f1;text-decoration:none}
+.seo-static-page main > p:last-of-type a:not(.button):hover{background:#e8f2e8;border-color:#a9c9b1}
+@media(max-width:760px){
+.seo-static-page main > section:not(.page-hero){margin-block:14px;padding:17px 13px}
+.seo-static-page main > section:not(.page-hero) > h2{gap:9px;margin-bottom:13px}
+.seo-static-page main dl > div{min-height:78px;padding:11px}
+.seo-journey-page main > section:nth-of-type(2) dl > div:nth-child(-n+2){min-height:88px}
+.seo-journey-page main > section:nth-of-type(3) table{min-width:540px;font-size:12px}
+.seo-journey-page main > section:nth-of-type(3) th,.seo-journey-page main > section:nth-of-type(3) td{padding:10px 8px}
+.seo-timetable-page main > section:nth-of-type(2) figure a{min-height:130px}
+.seo-timetable-page main > section:nth-of-type(2) figure img{max-height:65vh}
+.seo-static-page main > p:last-of-type{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
+.seo-static-page main > p:last-of-type a,.seo-static-page main > p:last-of-type a:not(.button){width:100%;min-height:48px}
+}
+@media(max-width:380px){.seo-static-page main dl{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.seo-static-page main dl > div,.seo-static-page main > section:nth-of-type(3) tbody tr{transition:none}.seo-static-page main dl > div:hover{transform:none}}
