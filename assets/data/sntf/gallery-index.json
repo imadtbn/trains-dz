@@ -402,6 +402,20 @@
       "issuing_authority": "SNTF",
       "status": "official_departures_confirmed",
       "notes": "انطلاق 07:09 من تلاغ نحو وهران، 15:20 من وهران نحو تلاغ، 17:17 من تلاغ نحو سعيدة وفرندة؛ أوقات الوصول وأيام التشغيل غير مذكورة."
+    },
+    {
+      "id": "oran-relizane-western",
+      "path": "assets/train-schedules/Western/oran-relizane.jpg",
+      "category": "western",
+      "alt": "الخط غيليزان - وهران - غيليزان",
+      "route_ids": [
+        "relizane-oran",
+        "oran-relizane"
+      ],
+      "source_page": "sectors/sntf-station.html",
+      "issuing_authority": "SNTF",
+      "status": "official_departures_confirmed",
+      "notes": "انطلاق 07:09 من تلاغ نحو وهران، 15:20 من وهران نحو تلاغ، 17:17 من تلاغ نحو سعيدة وفرندة؛ أوقات الوصول وأيام التشغيل غير مذكورة."
     }
   ]
 }
